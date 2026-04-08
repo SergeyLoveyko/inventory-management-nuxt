@@ -6,14 +6,7 @@
     
     <div class="main-container">
       <nav class="sidebar">
-        <!-- <Navigation /> -->
-        <ul class="list-unstyled text-center">
-          <li class="mb-2 text-uppercase">Приход</li>
-          <li class="mb-2 text-uppercase">Группы</li>
-          <li class="mb-2 text-uppercase">Продукты</li>
-          <li class="mb-2 text-uppercase">Пользователи</li>
-          <li class="text-uppercase">Настройки</li>
-        </ul>
+        <Navigation />
       </nav>
 
       <main class="content">
@@ -49,7 +42,7 @@
   }
 
   .sidebar {
-    width: 170px;
+    width: 200px;
     background-color: #fff;
     color: #000;
     padding: 20px;
@@ -65,6 +58,6 @@
   }
 
   ul li {
-    font-size: 0.8rem;;
+    font-size: 0.8rem;
   }
 </style>

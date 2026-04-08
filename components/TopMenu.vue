@@ -59,12 +59,12 @@ onUnmounted(() => {
 
 <style scoped>
   .container-header {
-    padding: 0 100px 0 170px;
+    padding: 0 100px 0 200px;
   }
 
   .logo-section {
-    width: var(--sidebar-width);
-    min-width: var(--sidebar-width);
+    /* width: var(--sidebar-width); */
+    /* min-width: var(--sidebar-width); */
     margin-right: 120px;
   }
 
