@@ -10,18 +10,41 @@ interface Order {
 }
 
 defineProps<{
-  order: Order;
+  order: Order,
+  isActive: boolean,
+  isSelected: boolean
+}>();
+
+const emit = defineEmits<{
+  (e: 'open-details'): void
 }>();
 </script>
 
 <template>
-  <article class="order-card d-flex align-items-center p-3 mb-2 bg-white border rounded shadow-sm">
-    <div class="order-card__title text-truncate me-3 col-6">
+  <article 
+    class="order-card d-flex align-items-center p-3 mb-2 bg-white border rounded position-relative"
+    :class="{
+      'order-card--active': isActive,
+      'shadow-sm': !isSelected,
+      'order-card--selected': isSelected
+    }"
+  >
+    <div  v-if="!isActive" class="order-card__title text-truncate me-3 col-6">
       {{ order.title }}
     </div>
-    <div class="col-6 d-flex align-items-center justify-content-between pe-4">
-      <div class="order-card__products d-flex align-items-center">
-        <button class="order-card__icon-btn btn btn-light rounded-circle me-3 border shadow-sm bg-white">
+
+    <div 
+      class="d-flex align-items-center pe-4"
+      :class="isActive ? 'w-100 justify-content-start ms-4' : 'col-6 justify-content-between'"
+    >
+      <div 
+        class="order-card__products d-flex align-items-center"
+        :class="isActive ? 'me-5' : 'me-0'"
+      >
+        <button 
+          class="order-card__icon-btn btn btn-light rounded-circle me-3 border shadow-sm bg-white"
+          @click.stop="emit('open-details')"
+        >
           <i class="bi bi-list-ul text-secondary"></i>
         </button>
         <div class="d-flex flex-column align-items-start">
@@ -29,12 +52,19 @@ defineProps<{
           <span class="text-muted small">Продукта</span>
         </div>
       </div>
-      <!-- <div class="order-card__date text-center"> -->
-      <div class="order-card__unit position-relative d-flex flex-column align-items-center">
+
+      <div 
+        class="order-card__unit position-relative d-flex flex-column "
+        :class="isActive ? 'align-items-start' : 'align-items-center'"
+      >
         <span class="order-card__label position-absolute">{{ order.dateShort }}</span>
         <span class="order-card__value">{{ order.dateFull }}</span>
       </div>
-      <div class="order-card__unit position-relative d-flex flex-column align-items-start">
+
+      <div 
+        v-if="!isActive" 
+        class="order-card__unit position-relative d-flex flex-column align-items-start"
+      >
         <span class="order-card__label position-absolute">
           {{ order.priceUSD }} <small class="text-muted">$</small>
         </span>
@@ -42,16 +72,21 @@ defineProps<{
           {{ order.priceUAH }} <small class="text-muted">UAH</small>
         </span>
       </div>
-      <div class="order-card__actions">
+      <div v-if="!isActive" class="order-card__actions">
         <button class="btn text-secondary hover-danger p-0">
           <i class="bi bi-trash"></i>
         </button>
       </div>
     </div>
+    
+    <div v-if="isSelected" class="order-card__arrow">
+      <i class="bi bi-chevron-right text-white"></i>
+    </div>
   </article>
 </template>
 
 <style scoped>
+  .order-card--selected,
   .order-card:hover {
     box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1) !important;
   }
@@ -91,7 +126,6 @@ defineProps<{
 
   .order-card__label {
     top: -14px;
-    left: 0;
     font-size: 0.7rem;
     color: #9da4aa;
   }
@@ -108,5 +142,17 @@ defineProps<{
   .order-card__actions:hover i {
     transition: all 0.3s ease;
     color: #dc3545 !important;
+  }
+
+  .order-card__arrow {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 35px;
+    background-color: #ced4da;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 </style>

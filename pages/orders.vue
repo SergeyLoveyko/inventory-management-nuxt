@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+const selectedOrderID = ref<number | null>(null);
+
 const orders = ref([
   { 
     id: 1,
@@ -35,27 +37,75 @@ const orders = ref([
     dateShort: '04 / 12',
     priceUSD: '750.00',
     priceUAH: '46700.50' 
+  },
+  { 
+    id: 5,
+    title: 'Длинное название прихода', 
+    productsCount: 7,
+    dateFull: '27 / Ноя / 2023', 
+    dateShort: '04 / 12',
+    priceUSD: '750.00',
+    priceUAH: '46700.50' 
   }
 ]);
+
+// const selectOrder = (id: number) => {
+//   selectedOrderID.value = id;
+// };
+
+const currentOrder = computed(() => 
+  orders.value.find(o => o.id === selectedOrderID.value)
+);
+
+// const closeDatails = () => {
+//   selectedOrderID.value = null;
+// };
+
 </script>
 
 <template>
-  <div class="orders container-fluid px-5 py-5">
+  <div class="orders container-fluid px-5 py-5 overflow-hidden">
     <header class="d-flex orders__header align-items-center">
-      <button class="btn btn-success rounded-circle me-3 shadow-sm d-flex align-items-center justify-content-center">
+      <button class="btn btn-add-order btn-success rounded-circle me-3 shadow-sm d-flex align-items-center justify-content-center">
         <i class="bi bi-plus-lg"></i>
       </button>
       <h2 class="fw-bold mb-0">Приходы / {{ orders.length }}</h2>
     </header>
 
-    <div>
-      <div class="orders__list">
-        <OrderCard 
-          v-for="item in orders"
-          :key="item.id"
-          :order="item"
-        />
-      </div>
+    <div class="row gx-4 flex-nowrap">
+        <div :class="selectedOrderID ? 'col-4' : 'col-12'" class="orders__list">
+          <OrderCard                 
+            v-for="order in orders"
+            :key="order.id"
+            :order="order"
+            :is-active="selectedOrderID !== null"
+            :is-selected="selectedOrderID === order.id"
+            @open-details="selectedOrderID = order.id"
+          />
+        </div>
+
+        <div v-if="selectedOrderID" class="col-8">
+          <div class="order-details bg-white border shadow-sm p-4 position-relative">
+            <button
+              class="order-details__close-btn shadow-sm"
+              @click="selectedOrderID = null"
+            >
+              <i class="bi bi-x-lg text-secondary"></i>
+            </button>
+
+            <h4 class="fw-bold mb-3">{{ currentOrder?.title }}</h4>
+            <button>
+              <i class="bi bi-plus-circle-fill me-2 fs-5"></i>
+              <span class="fx-bold">Добавить продукт</span>
+            </button>
+
+            <div class="products-list">
+              <span>Products List</span>
+            </div>
+
+          </div>
+        </div>
+
     </div>
   </div>
 </template>
@@ -65,13 +115,42 @@ const orders = ref([
     margin-bottom: 60px;
   }
 
-  .btn {
+  .btn-add-order{
     width: 40px;
     height: 40px;
   }
 
-  .btn i {
+  .btn-add-order i {
     margin-top: 2px;
     margin-left: -2px;
+  }
+
+  .orders__list {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .order-details__close-btn {
+    position: absolute;
+    top: -22px;
+    right: -20px;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .order-details__close-btn i {
+    margin-top: 1px;
+    margin-left: 5px;
+  }
+
+  .order-details__close-btn:hover {
+    background: #f8f9fa;
   }
 </style>
