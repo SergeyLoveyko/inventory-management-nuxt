@@ -90,6 +90,10 @@ const navLinks: NavLinks[] = [
     text-decoration: none;
   }
 
+  .nav__link:hover {
+    border-bottom-color: #b2b8b5 !important;
+  }
+
   .nav__link_active {
     border-bottom-color: #198754 !important;
   }
