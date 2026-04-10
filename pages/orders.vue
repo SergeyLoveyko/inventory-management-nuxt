@@ -49,6 +49,37 @@ const orders = ref([
   }
 ]);
 
+const products = ref([
+  {
+    id: 1,
+    title: 'Samsung Monitor G5 27',
+    serialNumber: 'SN-777-999',
+    status: 'free',
+    type: 'Monitor'
+  },
+  {
+    id: 2,
+    title: 'HP Monitor G5 19',
+    serialNumber: 'SN-777-999',
+    status: 'free',
+    type: 'Monitor'
+  },
+  {
+    id: 3,
+    title: 'LG Monitor G5 24',
+    serialNumber: 'SN-444-557',
+    status: 'repair',
+    type: 'Monitor'
+  },
+  {
+    id: 3,
+    title: 'Lenova Monitor G5 19',
+    serialNumber: 'SN-222-444',
+    status: 'free',
+    type: 'Monitor'
+  }
+]);
+
 // const selectOrder = (id: number) => {
 //   selectedOrderID.value = id;
 // };
@@ -85,7 +116,7 @@ const currentOrder = computed(() =>
         </div>
 
         <div v-if="selectedOrderID" class="col-8">
-          <div class="order-details bg-white border shadow-sm p-4 position-relative">
+          <div class="order-details bg-white border shadow-sm pt-4 position-relative">
             <button
               class="order-details__close-btn shadow-sm"
               @click="selectedOrderID = null"
@@ -93,14 +124,20 @@ const currentOrder = computed(() =>
               <i class="bi bi-x-lg text-secondary"></i>
             </button>
 
-            <h4 class="fw-bold mb-3">{{ currentOrder?.title }}</h4>
-            <button>
-              <i class="bi bi-plus-circle-fill me-2 fs-5"></i>
-              <span class="fx-bold">Добавить продукт</span>
-            </button>
+            <div class="order-details__top">
+              <h4 class="fw-bold mb-3">{{ currentOrder?.title }}</h4>
+              <button class="order-details__add-btn">
+                <i class="bi bi-plus-circle-fill me-2 fs-5"></i>
+                <span class="fx-bold">Добавить продукт</span>
+              </button>
+            </div>
 
             <div class="products-list">
-              <span>Products List</span>
+              <ProductCard 
+                v-for="product in products"
+                :key="product.id"
+                :product="product"
+              />
             </div>
 
           </div>
@@ -126,7 +163,7 @@ const currentOrder = computed(() =>
   }
 
   .orders__list {
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.5s ease-in-out;
   }
 
   .order-details__close-btn {
@@ -140,17 +177,41 @@ const currentOrder = computed(() =>
     border-radius: 50%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     cursor: pointer;
     z-index: 10;
   }
 
   .order-details__close-btn i {
-    margin-top: 1px;
-    margin-left: 5px;
+    margin-top: 2px;
+    margin-left: 2px;
   }
 
   .order-details__close-btn:hover {
     background: #f8f9fa;
+  }
+
+  .order-details__top {
+    margin-left: 35px;
+  }
+
+  .order-details__add-btn {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: none;
+    color: #7fd439;
+    font-weight: 600;
+    padding: 0;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+  }
+
+  .order-details__add-btn:hover {
+    color: #70bb32;
+  }
+
+  .order-details__add-btn i {
+    font-size: 1.2rem;
   }
 </style>
