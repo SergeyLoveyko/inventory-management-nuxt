@@ -17,6 +17,7 @@ defineProps<{
 
 const emit = defineEmits<{
   (e: 'open-details'): void
+  (e: 'delete-request', order: Order): void
 }>();
 </script>
 
@@ -73,7 +74,10 @@ const emit = defineEmits<{
         </span>
       </div>
       <div v-if="!isActive" class="order-card__actions">
-        <button class="btn text-secondary hover-danger p-0">
+        <button 
+          class="btn text-secondary hover-danger p-0"
+          @click.stop="$emit('delete-request', order)"
+        >
           <i class="bi bi-trash"></i>
         </button>
       </div>

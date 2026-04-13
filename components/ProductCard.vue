@@ -36,7 +36,7 @@ defineProps<{
     </div>
 
     <div class="product-card__actions">
-      <button class="btn btn-link text-secondary p-o border-0">
+      <button class="btn btn-link text-secondary p-0 border-0">
         <i class="bi bi-trash"></i>
       </button>
     </div>

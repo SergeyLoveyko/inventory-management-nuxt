@@ -1,5 +1,13 @@
 <script setup lang="ts">
+interface Order {
+  id: number;
+  title: string;
+  productsCount: number;
+}
+
 const selectedOrderID = ref<number | null>(null);
+const isDeleteModalOpen = ref(false);
+const selectedItem = ref<Order | null>(null);
 
 const orders = ref([
   { 
@@ -88,6 +96,19 @@ const currentOrder = computed(() =>
   orders.value.find(o => o.id === selectedOrderID.value)
 );
 
+const openModal = (order: Order) => {
+  selectedItem.value = order;
+  isDeleteModalOpen.value = true;
+};
+
+const handleDelete = () => {
+  if (selectedItem.value) {
+    orders.value = orders.value.filter(o => o.id !== selectedItem.value!.id);
+  }
+  isDeleteModalOpen.value = false;
+  selectedItem.value = null;
+}
+
 // const closeDatails = () => {
 //   selectedOrderID.value = null;
 // };
@@ -95,7 +116,7 @@ const currentOrder = computed(() =>
 </script>
 
 <template>
-  <div class="orders container-fluid px-5 py-5 overflow-hidden">
+  <div class="orders container-fluid position-relative min-vh-100 overflow-hidden">
     <header class="d-flex orders__header align-items-center">
       <button class="btn btn-add-order btn-success rounded-circle me-3 shadow-sm d-flex align-items-center justify-content-center">
         <i class="bi bi-plus-lg"></i>
@@ -104,50 +125,63 @@ const currentOrder = computed(() =>
     </header>
 
     <div class="row gx-4 flex-nowrap">
-        <div :class="selectedOrderID ? 'col-4' : 'col-12'" class="orders__list">
-          <OrderCard                 
-            v-for="order in orders"
-            :key="order.id"
-            :order="order"
-            :is-active="selectedOrderID !== null"
-            :is-selected="selectedOrderID === order.id"
-            @open-details="selectedOrderID = order.id"
-          />
-        </div>
+      <div :class="selectedOrderID ? 'col-4' : 'col-12'" class="orders__list">
+        <OrderCard                 
+          v-for="order in orders"
+          :key="order.id"
+          :order="order"
+          :is-active="selectedOrderID !== null"
+          :is-selected="selectedOrderID === order.id"
+          @open-details="selectedOrderID = order.id"
+          @delete-request="openModal"
+        />
+      </div>
 
-        <div v-if="selectedOrderID" class="col-8">
-          <div class="order-details bg-white border shadow-sm pt-4 position-relative">
-            <button
-              class="order-details__close-btn shadow-sm"
-              @click="selectedOrderID = null"
-            >
-              <i class="bi bi-x-lg text-secondary"></i>
+      <div v-if="selectedOrderID" class="col-8">
+        <div class="order-details bg-white border shadow-sm pt-4 position-relative">
+          <button
+            class="order-details__close-btn shadow-sm"
+            @click="selectedOrderID = null"
+          >
+            <i class="bi bi-x-lg text-secondary"></i>
+          </button>
+
+          <div class="order-details__top">
+            <h4 class="fw-bold mb-3">{{ currentOrder?.title }}</h4>
+            <button class="order-details__add-btn">
+              <i class="bi bi-plus-circle-fill me-2 fs-5"></i>
+              <span class="fx-bold">Добавить продукт</span>
             </button>
-
-            <div class="order-details__top">
-              <h4 class="fw-bold mb-3">{{ currentOrder?.title }}</h4>
-              <button class="order-details__add-btn">
-                <i class="bi bi-plus-circle-fill me-2 fs-5"></i>
-                <span class="fx-bold">Добавить продукт</span>
-              </button>
-            </div>
-
-            <div class="products-list">
-              <ProductCard 
-                v-for="product in products"
-                :key="product.id"
-                :product="product"
-              />
-            </div>
-
           </div>
+
+          <div class="products-list">
+            <ProductCard 
+              v-for="product in products"
+              :key="product.id"
+              :product="product"
+            />
+          </div>
+
         </div>
+      </div>
 
     </div>
+    <ModalsDeleteModal 
+      :show="isDeleteModalOpen"
+      :title="selectedItem?.title"
+      :sub-title="selectedItem?.productsCount + ' Продуктов'"
+      type="order"
+      @close="isDeleteModalOpen = false"
+      @confirm="handleDelete"
+    />
   </div>
 </template>
 
 <style scoped>
+  .orders {
+    padding: 70px 70px 20px 130px;
+  }
+
   .orders__header {
     margin-bottom: 60px;
   }
