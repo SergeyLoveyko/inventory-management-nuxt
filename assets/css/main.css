@@ -1,6 +1,8 @@
 @import url('https://googleapis.com');
 
 :root { 
+  --header-height: 60px;
+  --sidebar-width: 200px;
   font-family: 'Montserrat', sans-serif !important; 
 }
 
