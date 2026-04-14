@@ -53,51 +53,57 @@ const handleDelete = async () => {
 
     <div class="row gx-4 flex-nowrap">
       <div :class="selectedOrderID ? 'col-4' : 'col-12'" class="orders__list">
-        <OrderCard                 
-          v-for="order in store.orders"
-          :key="order.id"
-          :order="{
-            ...order,
-            productsCount: store.getProductsCount(order.id),
-            priceUSD: store.getOrderTotal(order.id).usd.toFixed(2),
-            priceUAH: store.getOrderTotal(order.id).uah.toFixed(2)
-          }"
-          :is-active="selectedOrderID !== null"
-          :is-selected="selectedOrderID === order.id"
-          @open-details="selectedOrderID = order.id"
-          @delete-request="openModal"
-        />
+        <TransitionGroup name="list">
+          <OrderCard                 
+            v-for="order in store.orders"
+            :key="order.id"
+            :order="{
+              ...order,
+              productsCount: store.getProductsCount(order.id),
+              priceUSD: store.getOrderTotal(order.id).usd.toFixed(2),
+              priceUAH: store.getOrderTotal(order.id).uah.toFixed(2)
+            }"
+            :is-active="selectedOrderID !== null"
+            :is-selected="selectedOrderID === order.id"
+            @open-details="selectedOrderID = order.id"
+            @delete-request="openModal"
+          />
+        </TransitionGroup>
       </div>
 
       <div v-if="selectedOrderID" class="col-8">
-        <div class="order-details bg-white border shadow-sm pt-4 position-relative">
-          <button
-            class="order-details__close-btn shadow-sm"
-            @click="selectedOrderID = null"
-          >
-            <i class="bi bi-x-lg text-secondary"></i>
-          </button>
-
-          <div class="order-details__top">
-            <h4 class="fw-bold mb-3">{{ currentOrder?.title }}</h4>
-            <button class="order-details__add-btn">
-              <i class="bi bi-plus-circle-fill me-2 fs-5"></i>
-              <span class="fx-bold">Добавить продукт</span>
+        <Transition name="fade-slide" mode="out-in">
+          <div :key="selectedOrderID" class="order-details bg-white border shadow-sm pt-4 position-relative">
+            <button
+              class="order-details__close-btn shadow-sm"
+              @click="selectedOrderID = null"
+            >
+              <i class="bi bi-x-lg text-secondary"></i>
             </button>
-          </div>
 
-          <div class="products-list">
-            <ProductCard 
-              v-for="product in currentOrderProducts"
-              :key="product.id"
-              :product="{
-                ...product,
-                serialNumber: product.serialNumber.toString(), 
-              }"
-            />
-          </div>
+            <div class="order-details__top">
+              <h4 class="fw-bold mb-3">{{ currentOrder?.title }}</h4>
+              <button class="order-details__add-btn">
+                <i class="bi bi-plus-circle-fill me-2 fs-5"></i>
+                <span class="fx-bold">Добавить продукт</span>
+              </button>
+            </div>
 
-        </div>
+            <div class="products-list">
+              <!-- <TransitionGroup name="slide" mode="out-in"> -->
+                <ProductCard 
+                  v-for="product in currentOrderProducts"
+                  :key="product.id"
+                  :product="{
+                    ...product,
+                    serialNumber: product.serialNumber.toString(), 
+                  }"
+                />
+              <!-- </TransitionGroup> -->
+            </div>
+
+          </div>
+        </Transition>
       </div>
 
     </div>
@@ -182,5 +188,47 @@ const handleDelete = async () => {
 
   .order-details__add-btn i {
     font-size: 1.2rem;
+  }
+
+  .list-enter-active, .list-leave-active {
+    transition: all 0.5s ease;
+  }
+  .list-enter-from, .list-leave-to {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  .list-move {
+    transition: transform 0.5s ease;
+  }
+
+  .slide-enter-active, .slide-leave-active {
+    transition: all 0.4s ease-out;
+  }
+  .slide-enter-from, .slide-leave-to {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  .fade-slide-enter-active,
+  .fade-slide-leave-active {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  /* Состояние перед появлением (справа) */
+  .fade-slide-enter-from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  /* Состояние при исчезновении (уходит влево) */
+  .fade-slide-leave-to {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  /* КРИТИЧНО: Чтобы карточки не прыгали друг под друга в момент смены */
+  .order-details {
+    width: 100%;
   }
 </style>
