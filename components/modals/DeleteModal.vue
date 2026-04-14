@@ -1,4 +1,3 @@
-import { T } from 'vitest';
 <script setup lang="ts">
 defineProps<{
   show: boolean;
@@ -78,20 +77,27 @@ const emit = defineEmits(['close', 'confirm']);
 
 <style scoped>
   .modal-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    position: fixed;
+    top: var(--header-height);
+    left: var(--sidebar-width);
+    right: 0;
+    bottom: 0;
+    /* width: 100vw; */
+    /* min-height: 100%; */
+    /* height: 100vh; */
     background-color: rgba(0, 0, 0, 0.4);
-    z-index: 1000;
+    z-index: 900;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .modal-card {
+    width: 100%;
     max-width: 800px;
-    /* overflow: hidden; */
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    z-index: 110;
+    margin: 0 20px;
   }
 
   .modal-card__top {

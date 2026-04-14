@@ -1,24 +1,23 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { io, type Socket } from 'socket.io-client'
+import { formatDateHeader } from '@/utils/formatters';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
-import { io, type Socket } from 'socket.io-client'
 
 const now = ref(new Date());
 const activeSession = ref(0);
 let socket: Socket | null = null;
 
-const capitelize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
+// const capitelize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
 
-const currentDay = computed(() => capitelize(format(now.value, 'EEEE', { locale: ru })));
-const currentDate = computed(() => {
-  const dateStr = format(now.value, 'd MMM, yyyy', { locale: ru });
-  return dateStr
-    .replace('.', '')
-    .split(' ')
-    .map((word, i) => i === 1 ? capitelize(word) : word)
-    .join(' ');
+const currentDay = computed(() => {
+  const day = format(now.value, 'EEEE', { locale: ru });
+  return day.charAt(0).toUpperCase() + day.slice(1);
 });
+
+const currentDate = computed(() => formatDateHeader(now.value.toISOString()));
+
 const currentTime = computed(() => format(now.value, 'HH:mm'));
 
 let timer: ReturnType<typeof setInterval> | null = null;

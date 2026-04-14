@@ -40,118 +40,6 @@ const handleDelete = async () => {
   selectedItem.value = null;
   selectedOrderID.value = null;
 }
-
-// interface Order {
-//   id: number;
-//   title: string;
-//   productsCount: number;
-// }
-
-
-// const orders = ref([
-//   { 
-//     id: 1,
-//     title: 'Длинное название прихода для проверки', 
-//     productsCount: 21,
-//     dateFull: '06 / Апр / 2017', 
-//     dateShort: '04 / 12',
-//     priceUSD: '2500.00',
-//     priceUAH: '65000.50' 
-//   },
-//   { 
-//     id: 2,
-//     title: 'Длинное название прихода', 
-//     productsCount: 25,
-//     dateFull: '14 / Авг / 2019', 
-//     dateShort: '04 / 12',
-//     priceUSD: '500.00',
-//     priceUAH: '5000.50' 
-//   },
-//   { 
-//     id: 3,
-//     title: 'Длинное название прихода для', 
-//     productsCount: 12,
-//     dateFull: '06 / Янв / 2023', 
-//     dateShort: '04 / 12',
-//     priceUSD: '200.00',
-//     priceUAH: '600.50' 
-//   },
-//   { 
-//     id: 4,
-//     title: 'Длинное название прихода', 
-//     productsCount: 3,
-//     dateFull: '06 / Cен / 2023', 
-//     dateShort: '04 / 12',
-//     priceUSD: '750.00',
-//     priceUAH: '46700.50' 
-//   },
-//   { 
-//     id: 5,
-//     title: 'Длинное название прихода', 
-//     productsCount: 7,
-//     dateFull: '27 / Ноя / 2023', 
-//     dateShort: '04 / 12',
-//     priceUSD: '750.00',
-//     priceUAH: '46700.50' 
-//   }
-// ]);
-
-// const products = ref([
-//   {
-//     id: 1,
-//     title: 'Samsung Monitor G5 27',
-//     serialNumber: 'SN-777-999',
-//     status: 'free',
-//     type: 'Monitor'
-//   },
-//   {
-//     id: 2,
-//     title: 'HP Monitor G5 19',
-//     serialNumber: 'SN-777-999',
-//     status: 'free',
-//     type: 'Monitor'
-//   },
-//   {
-//     id: 3,
-//     title: 'LG Monitor G5 24',
-//     serialNumber: 'SN-444-557',
-//     status: 'repair',
-//     type: 'Monitor'
-//   },
-//   {
-//     id: 3,
-//     title: 'Lenova Monitor G5 19',
-//     serialNumber: 'SN-222-444',
-//     status: 'free',
-//     type: 'Monitor'
-//   }
-// ]);
-
-// const selectOrder = (id: number) => {
-//   selectedOrderID.value = id;
-// };
-
-// const currentOrder = computed(() => 
-//   orders.value.find(o => o.id === selectedOrderID.value)
-// );
-
-// const openModal = (order: Order) => {
-//   selectedItem.value = order;
-//   isDeleteModalOpen.value = true;
-// };
-
-// const handleDelete = () => {
-//   if (selectedItem.value) {
-//     orders.value = orders.value.filter(o => o.id !== selectedItem.value!.id);
-//   }
-//   isDeleteModalOpen.value = false;
-//   selectedItem.value = null;
-// }
-
-// const closeDatails = () => {
-//   selectedOrderID.value = null;
-// };
-
 </script>
 
 <template>
@@ -204,8 +92,7 @@ const handleDelete = async () => {
               :key="product.id"
               :product="{
                 ...product,
-                serialNumber: product.serialNumber.toString(),
-                status: 'free'  
+                serialNumber: product.serialNumber.toString(), 
               }"
             />
           </div>
@@ -274,7 +161,7 @@ const handleDelete = async () => {
   }
 
   .order-details__top {
-    margin-left: 35px;
+    padding-left: 42px;
   }
 
   .order-details__add-btn {

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { formatDateFull, formatDateShort, formatPrice } from '@/utils/formatters'
+
 interface Order {
   id: number;
   title: string;
@@ -58,8 +60,8 @@ const emit = defineEmits<{
         class="order-card__unit position-relative d-flex flex-column "
         :class="isActive ? 'align-items-start' : 'align-items-center'"
       >
-        <span class="order-card__label position-absolute">{{ order.dateShort }}</span>
-        <span class="order-card__value">{{ order.dateFull }}</span>
+        <span class="order-card__label position-absolute">{{ formatDateShort(order.dateShort) }}</span>
+        <span class="order-card__value">{{ formatDateFull(order.dateFull) }}</span>
       </div>
 
       <div 
@@ -67,10 +69,10 @@ const emit = defineEmits<{
         class="order-card__unit position-relative d-flex flex-column align-items-start"
       >
         <span class="order-card__label position-absolute">
-          {{ order.priceUSD }} <small class="text-muted">$</small>
+          {{ formatPrice(order.priceUSD) }} <small class="text-muted">$</small>
         </span>
         <span class="order-card__value">
-          {{ order.priceUAH }} <small class="text-muted">UAH</small>
+          {{ formatPrice(order.priceUAH) }} <small class="text-muted">UAH</small>
         </span>
       </div>
       <div v-if="!isActive" class="order-card__actions">

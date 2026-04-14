@@ -14,6 +14,13 @@ interface Product {
   type: string;
   status: string;
   order: number;
+  specification: string; 
+  groupTitle?: string;
+  userName?: string;
+  guarantee: {
+    start: string;
+    end: string;
+  };
   price: Price[];
 }
 

@@ -43,6 +43,7 @@
 
   .sidebar {
     width: 200px;
+    flex-shrink: 0;
     background-color: #fff;
     color: #000;
     padding: 20px;
@@ -55,6 +56,8 @@
     background-color: #fff;
     /* padding: 20px 20px 20px 80px; */
     overflow-y: auto;
+    /* overflow: hidden; */
+    position: relative;
   }
 
   ul li {
