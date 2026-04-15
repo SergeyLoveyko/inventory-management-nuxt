@@ -7,7 +7,6 @@ interface NavLinks {
 }
 
 const navLinks: NavLinks[] = [
-  // { name: 'Приход', path: '/orders'},
   { name: 'menu_orders', path: '/orders'},
   { name: 'menu_groups', path: '/groups'},
   { name: 'menu_products', path: '/products'},

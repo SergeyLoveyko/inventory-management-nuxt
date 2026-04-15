@@ -46,8 +46,6 @@ onMounted(() => {
 
     onUnmounted(() => clearInterval(sessionTimer));
   }
-
-  // socket = io('http://localhost:4000');
 });
 
 onUnmounted(() => {
@@ -101,8 +99,6 @@ onUnmounted(() => {
   }
 
   .logo-section {
-    /* width: var(--sidebar-width); */
-    /* min-width: var(--sidebar-width); */
     margin-right: 120px;
   }
 

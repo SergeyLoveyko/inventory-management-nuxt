@@ -54,9 +54,7 @@
   .content {
     flex-grow: 1;
     background-color: #fff;
-    /* padding: 20px 20px 20px 80px; */
     overflow-y: auto;
-    /* overflow: hidden; */
     position: relative;
   }
 

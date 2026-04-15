@@ -125,7 +125,6 @@ defineProps<{
 
 <style scoped>
   .product-card {
-    /* position: relative; */
     padding-left: 40px;
     transition: all 0.2s ease;
     border-top: 2px solid #eef2f5 !important;
@@ -227,10 +226,6 @@ defineProps<{
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-
-  /* .product-card__order-name {
-
-  } */
 
   .product-card__unit {
     width: 120px;
