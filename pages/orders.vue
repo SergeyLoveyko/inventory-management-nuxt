@@ -51,7 +51,7 @@ const handleDelete = async () => {
       <h2 class="fw-bold mb-0">{{ $t('orders') }} / {{ store.orders.length }}</h2>
     </header>
 
-    <div class="row gx-4 flex-nowrap">
+    <div v-if="store.orders.length > 0"  class="row gx-4 flex-nowrap">
       <div :class="selectedOrderID ? 'col-4' : 'col-12'" class="orders__list">
         <TransitionGroup name="list">
           <OrderCard                 
@@ -90,7 +90,6 @@ const handleDelete = async () => {
             </div>
 
             <div class="products-list">
-              <!-- <TransitionGroup name="slide" mode="out-in"> -->
                 <ProductCard 
                   v-for="product in currentOrderProducts"
                   :key="product.id"
@@ -99,14 +98,26 @@ const handleDelete = async () => {
                     serialNumber: product.serialNumber.toString(), 
                   }"
                 />
-              <!-- </TransitionGroup> -->
             </div>
 
           </div>
         </Transition>
       </div>
-
     </div>
+
+    <div v-else class="empty-state d-flex flex-column alingn-items-center justify-content-center textt-center">
+      <div class="empty-state__icon mb-4">
+        <i class="bi bibox-seam display-1 text-muted"></i>
+      </div>
+      <h3 class="fw-bold mb-3">{{ $t('no_orders_title') }}</h3>
+      <p class="text-muted mb-4">
+        {{ $t('no_orders_desc') }}
+      </p>
+      <NuxtLink to="settings" class="btn btn-outline-success w-100 py-2 fw-bold py-2 rounded-pill shadow-sm">
+        {{ $t('go_to_settings') }}
+      </NuxtLink>
+    </div>
+
     <ModalsDeleteModal 
       :show="isDeleteModalOpen"
       :title="selectedItem?.title"
@@ -215,20 +226,24 @@ const handleDelete = async () => {
     transition: opacity 0.3s ease, transform 0.3s ease;
   }
 
-  /* Состояние перед появлением (справа) */
   .fade-slide-enter-from {
     opacity: 0;
     transform: translateX(30px);
   }
 
-  /* Состояние при исчезновении (уходит влево) */
   .fade-slide-leave-to {
     opacity: 0;
     transform: translateX(-30px);
   }
 
-  /* КРИТИЧНО: Чтобы карточки не прыгали друг под друга в момент смены */
   .order-details {
     width: 100%;
+  }
+
+  .empty-state {
+    height: 60vh;
+  }
+  .empty-state__icon i {
+    opacity: 0.3;
   }
 </style>

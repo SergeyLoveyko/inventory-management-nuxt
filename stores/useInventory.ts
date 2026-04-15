@@ -32,6 +32,10 @@ interface Order {
   description: string;
 }
 
+interface OrderBackup extends Order {
+  originalId: number;
+}
+
 export const useInventoryStore = defineStore('inventory', {
   state: () => ({
     orders: [] as Order[],
@@ -77,11 +81,58 @@ export const useInventoryStore = defineStore('inventory', {
 
     async removeOrder(id: number) {
       try {
-        await axios.delete(`${this.apiUrl}/orders/${id}`)
-        this.orders = this.orders.filter(o => o.id !== id)
+        const orderToDelete = this.orders.find(o => o.id === id);
+
+        if (orderToDelete) {
+          // const backupData = { ...orderToDelete, originalId: orderToDelete.id };
+          // delete (backupData as any).id;
+          const { id: _, ...rest } = orderToDelete;
+          const backupData: Omit<OrderBackup, 'id'> = {
+            ...rest,
+            originalId: id
+          }
+ 
+          await axios.post(`${this.apiUrl}/orders_backup`, backupData);
+          await axios.delete(`${this.apiUrl}/orders/${id}`);
+
+          this.orders = this.orders.filter(o => o.id !== id);
+          this.products = this.products.filter(p => p.order !== id);
+        }
       } catch (error) {
-        console.log('Не удалось удалить заказ', error);
-        alert('Не удалось удалить заказ');
+        console.log('Не удалось удалить и заархивировать заказ', error);
+        alert('Ошибка при удалении');
+      }
+    },
+
+    async restoreAllOrder() {
+      this.isLoading = true;
+      try {
+        const { data: backupData } = await axios.get<OrderBackup[]>(`${this.apiUrl}/orders_backup`);
+        if (!backupData?.length) return alert('Нет данных');
+
+        backupData.sort((a, b) => a.originalId - b.originalId);
+
+        for (const orderItem of backupData as OrderBackup[]) {
+          const { id: backupId, originalId, ...orderData } = orderItem;
+          const { data: newOrder } = await axios.post<Order>(`${this.apiUrl}/orders`, orderData);
+          const relatedProducts = this.products.filter((p: Product) => p.order === originalId);
+
+          for (const prod of relatedProducts) {
+            await axios.patch(`${this.apiUrl}/products/${prod.id}`, { order: newOrder.id });
+          }
+
+          await axios.delete(`${this.apiUrl}/orders_backup/${backupId}`);
+        }
+
+        await this.fetchAllData();
+        alert('Приходы и связи продуктов успешно восстановлены!');
+        return true;
+      } catch (error) {
+        console.log('Ошибка восстановления:', error);
+        alert('Не удалось восстановить данные');
+        return false;
+      } finally {
+        this.isLoading = false;
       }
     }
   }
