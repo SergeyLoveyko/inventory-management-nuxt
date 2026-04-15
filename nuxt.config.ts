@@ -15,9 +15,21 @@ export default defineNuxtConfig({
 
   modules: [
     '@pinia/nuxt',
+    '@nuxtjs/i18n',
     '@nuxt/eslint',
     '@nuxt/fonts',
     '@nuxt/icon',
     '@nuxt/test-utils'
   ],
+
+  i18n: {
+    langDir: 'lang',
+    defaultLocale: 'ru',
+    locales: [
+      { code: 'en', iso: 'ru-RU', file: 'ru.ts' },
+      { code: 'ru', iso: 'en-US', file: 'en.ts' }
+    ],
+    // vueI18n: './i18n.config.ts'
+    
+  }
 })

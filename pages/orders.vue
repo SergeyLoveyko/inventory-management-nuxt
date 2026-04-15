@@ -48,7 +48,7 @@ const handleDelete = async () => {
       <button class="btn btn-add-order btn-success rounded-circle me-3 shadow-sm d-flex align-items-center justify-content-center">
         <i class="bi bi-plus-lg"></i>
       </button>
-      <h2 class="fw-bold mb-0">Приходы / {{ store.orders.length }}</h2>
+      <h2 class="fw-bold mb-0">{{ $t('orders') }} / {{ store.orders.length }}</h2>
     </header>
 
     <div class="row gx-4 flex-nowrap">
@@ -85,7 +85,7 @@ const handleDelete = async () => {
               <h4 class="fw-bold mb-3">{{ currentOrder?.title }}</h4>
               <button class="order-details__add-btn">
                 <i class="bi bi-plus-circle-fill me-2 fs-5"></i>
-                <span class="fx-bold">Добавить продукт</span>
+                <span class="fx-bold">{{ $t('add_product') }}</span>
               </button>
             </div>
 

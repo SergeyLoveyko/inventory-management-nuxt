@@ -22,7 +22,8 @@ const emit = defineEmits(['close', 'confirm']);
       <div class="p-0">
         <div class="modal-card__top ps-5 pe-5">
           <h5 class="fw-bold mb-4 pe-3">
-            Вы уверены, что хотите удалить этот {{ type === 'order' ? 'приход' : 'продукт' }} ?
+            {{ $t('delete_q') }} {{ type === 'order' ? `${$t('delete_type_ord')}` : `${$t('delete_type_prod')}` }} ?
+            <!-- {{ $t('delete_q') }} {{ type === 'order' ? 'приход' : 'продукт' }} ? -->
           </h5>
           <div 
           class="d-flex align-items-center py-3"
@@ -51,7 +52,7 @@ const emit = defineEmits(['close', 'confirm']);
               <span class="order-card__products-count d-block fw-bold h5 mb-0">
                 {{ subTitle?.split(' ')[0] }}
               </span>
-              <span class="text-muted small">Продукта</span>
+              <span class="text-muted small">{{ $t('product') }}</span>
             </div>
           </div>
         </div>
@@ -61,12 +62,12 @@ const emit = defineEmits(['close', 'confirm']);
             class="modal-card__close-btn btn border-0 text-white fw-bold me-4 text-uppercase small"
             @click="emit('close')"
           >
-            Отменить
+          {{ $t('cancel_btn') }}
           </button>
 
           <button class="modal-card__confirm-btn shadow text-uppercase" @click="emit('confirm')">
             <i class="bi bi-trash me-2"></i>
-              Удалить
+              {{ $t('delete_btn') }}
           </button>
         </div>
       </div>

@@ -9,7 +9,7 @@ const now = ref(new Date());
 const activeSession = ref(0);
 let socket: Socket | null = null;
 
-// const capitelize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
+const { locale, setLocale } = useI18n()
 
 const currentDay = computed(() => {
   const day = format(now.value, 'EEEE', { locale: ru });
@@ -75,9 +75,13 @@ onUnmounted(() => {
         <i class="bi bi-people-fill text-success me-2 fs-5"></i>
         <div class="d-flex flex-column align-items-start lh-1">
           <span class="fw-bold">{{ activeSession }}</span>
-          <small class="text-muted" style="font-size: 0.65rem;">сессии</small>
+          <small class="text-muted" style="font-size: 0.65rem;">{{ $t('sessions') }}</small>
         </div>
       </div>
+
+      <button class="me-5 bg-white border rounded" @click="setLocale(locale === 'ru' ? 'en' : 'ru')">
+        {{ locale.toUpperCase() }}
+      </button>
 
       <div class="date-tami text-end">
         <div class="day-of-week text-start lh-1">{{ currentDay }}</div>

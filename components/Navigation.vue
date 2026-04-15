@@ -1,16 +1,23 @@
 <script setup lang="ts">
+const route = useRoute();
+
 interface NavLinks {
   name: string;
   path: string;
 }
 
 const navLinks: NavLinks[] = [
-  { name: 'Приход', path: '/orders'},
-  { name: 'Группы', path: '/groups'},
-  { name: 'Продукты', path: '/products'},
-  { name: 'Пользователи', path: '/users'},
-  { name: 'Настройки', path: '/settings'},
+  // { name: 'Приход', path: '/orders'},
+  { name: 'menu_orders', path: '/orders'},
+  { name: 'menu_groups', path: '/groups'},
+  { name: 'menu_products', path: '/products'},
+  { name: 'menu_users', path: '/users'},
+  { name: 'menu_settings', path: '/settings'},
 ]
+
+const isActive = (path: string) => {
+  return route.path.includes(path);
+}
 </script>
 
 <template>
@@ -33,9 +40,10 @@ const navLinks: NavLinks[] = [
       <NuxtLink
         :to="link.path"
         class="nav__link text-dark text-uppercase"
+        :class="{ 'nav__link_active': isActive(link.path) }"
         active-class="nav__link_active"
       >
-        {{ link.name }}
+        {{ $t(link.name) }}
       </NuxtLink>
 
     </li>
