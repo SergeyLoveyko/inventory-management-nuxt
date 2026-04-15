@@ -1,75 +1,30 @@
-# Nuxt Minimal Starter
+# Inventory Management System (Nuxt 3)
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Профессиональное SPA-приложение для управления товарными запасами и приходами. Выполнено в рамках тестового задания.
 
-## Setup
+## 🚀 Технологический стек
+- **Framework:** Nuxt 3 (SSR Mode)
+- **State Management:** Pinia (Modular stores)
+- **Language:** TypeScript (Strict typing)
+- **Styling:** Bootstrap 5 + SCSS (BEM architecture)
+- **Internationalization:** @nuxtjs/i18n (RU/EN support)
+- **API:** REST API (Axios) + Mokky.dev
+- **Animations:** Vue TransitionGroup (smooth list filtering)
+- **Real-time:** Socket.io client logic for session counting
 
-Make sure to install dependencies:
+## 🛠 Функциональные возможности
+- **Orders Management:** Просмотр списка заказов с динамическим расчетом сумм в двух валютах (USD/UAH) и Master-Detail интерфейсом.
+- **Products Inventory:** Глобальный список товаров с многоуровневой фильтрацией (тип, спецификация) и плавными анимациями.
+- **Multi-language:** Полная поддержка русского и английского языков.
+- **Real-time UI:** Живые часы и счетчик активных сессий.
+- **Security:** Модальные окна подтверждения для критических действий.
 
+## 📦 Установка и запуск
+1. Установите зависимости: `npm install`
+2. Запустите в режиме разработки: `npm run dev`
+3. Сборка для продакшена: `npm run build`
+
+## 🐳 Docker (Обязательное требование)
+Сборка образа:
 ```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+docker build -t inventory-app .
