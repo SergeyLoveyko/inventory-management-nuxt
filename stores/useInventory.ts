@@ -40,13 +40,13 @@ export const useInventoryStore = defineStore('inventory', {
   state: () => ({
     orders: [] as Order[],
     products: [] as Product[],
-    isLoading: false,
+    isLoading: true,
     apiUrl: 'https://99ef7974c93e4d84.mokky.dev'
   }),
 
   getters: {
     getOrderTotal: (state) => (orderId: number) => {
-      const orderProducts = state.products.filter(p => p.order === orderId)
+      const orderProducts = (state.products as Product[]).filter(p => p.order === orderId)
 
       return orderProducts.reduce((acc, p) => {
         const usd = p.price.find(pr => pr.symbol === 'USD')?.value || 0
@@ -75,7 +75,9 @@ export const useInventoryStore = defineStore('inventory', {
       } catch (error) {
         console.error('Ошибка при загрузке данных:', error)
       } finally {
-        this.isLoading = false
+        setTimeout(() => {
+          this.isLoading = false
+        }, 200)
       }
     },
 
@@ -84,8 +86,6 @@ export const useInventoryStore = defineStore('inventory', {
         const orderToDelete = this.orders.find(o => o.id === id);
 
         if (orderToDelete) {
-          // const backupData = { ...orderToDelete, originalId: orderToDelete.id };
-          // delete (backupData as any).id;
           const { id: _, ...rest } = orderToDelete;
           const backupData: Omit<OrderBackup, 'id'> = {
             ...rest,

@@ -14,8 +14,8 @@ const selectedOrderID = ref<number | null>(null);
 const isDeleteModalOpen = ref(false);
 const selectedItem = ref<OrderItem | null>(null);
 
-onMounted(() => {
-  store.fetchAllData();
+onMounted(async () => {
+  await store.fetchAllData();
 })
   
 const currentOrder = computed(() => 
@@ -51,7 +51,12 @@ const handleDelete = async () => {
       <h2 class="fw-bold mb-0">{{ $t('orders') }} / {{ store.orders.length }}</h2>
     </header>
 
-    <div v-if="store.orders.length > 0"  class="row gx-4 flex-nowrap">
+    <div v-if="store.isLoading" class="d-flex justify-content-center align-items-center p-5 mt-5">
+      <div class="spinner-border text-success" role="status"></div>
+      <span class="ms-3 fw-bold">Загрузка данных...</span>
+    </div>
+
+    <div v-else-if="store.orders.length > 0"  class="row gx-4 flex-nowrap">
       <div :class="selectedOrderID ? 'col-4' : 'col-12'" class="orders__list">
         <TransitionGroup name="list">
           <OrderCard                 
@@ -105,7 +110,7 @@ const handleDelete = async () => {
       </div>
     </div>
 
-    <div v-else class="empty-state d-flex flex-column alingn-items-center justify-content-center textt-center">
+    <div v-else class="empty-state d-flex flex-column alingn-items-center justify-content-center text-center">
       <div class="empty-state__icon mb-4">
         <i class="bi bibox-seam display-1 text-muted"></i>
       </div>
