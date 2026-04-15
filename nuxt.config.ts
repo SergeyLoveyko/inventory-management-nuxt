@@ -8,7 +8,7 @@ export default defineNuxtConfig({
   },
 
   css: [
-    '~/assets/css/main.css',
+    '@/assets/css/main.css',
     'bootstrap/dist/css/bootstrap.min.css',
     'bootstrap-icons/font/bootstrap-icons.css'
   ],
