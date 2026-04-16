@@ -1,27 +1,34 @@
 import { format } from 'date-fns'
-import { ru } from 'date-fns/locale'
+import { ru, enUS } from 'date-fns/locale'
 
-const capitalizeMonth = (str: string) => {
+const capitalizeMonth = (str: string, localeCode : string) => {
+  if (!str) return '';
+  if (localeCode  === 'en') return str;
+
   return str.replace('.', '').split(' ').map((word, i) => {
     if (i === 1) return word.charAt(0).toUpperCase() + word.slice(1)
       return word
   }).join(' ')
 }
 
-export const formatDateHeader = (dateStr: string | undefined) => {
+export const formatDateHeader = (dateStr: string | undefined, localeCode: string = 'ru') => {
   if (!dateStr) return '-'
-  const formatted = format(new Date(dateStr), 'dd MMM yyyy', { locale:ru });
-  return capitalizeMonth(formatted)
+  const dateLocale = localeCode === 'ru' ? ru : enUS;
+  const formatted = format(new Date(dateStr), 'dd MMM yyyy', { locale: dateLocale });
+  return capitalizeMonth(formatted, localeCode)
 }
 
-export const formatDateFull = (dateStr: string | undefined) => {
+export const formatDateFull = (dateStr: string | undefined, localeCode: string = 'ru') => {
   if (!dateStr || dateStr === '-') return dateStr || '-'
+  if (dateStr.includes(' / ')) return dateStr;
 
   const date = new Date(dateStr);
+  
   if (isNaN(date.getTime())) return dateStr;
-
-  const formatted = format(date, 'dd MMM yyyy', { locale: ru })
-  return capitalizeMonth(formatted).split(' ').join(' / ')
+  
+  const dateLocale = localeCode === 'ru' ? ru : enUS;
+  const formatted = format(date, 'dd MMM yyyy', { locale: dateLocale });
+  return capitalizeMonth(formatted, localeCode).split(' ').join(' / ');
 }
 
 export const formatDateShort = (dateStr: string | undefined) => {

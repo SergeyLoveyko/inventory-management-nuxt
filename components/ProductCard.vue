@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { formatDateFull, formatDateShort, formatPrice } from '@/utils/formatters'
+import { formatDateFull, formatDateShort, formatPrice } from '@/utils/formatters';
+const { locale } = useI18n();
 
 interface Product {
   id: number;
@@ -75,8 +76,8 @@ defineProps<{
           <span class="text-muted small">по</span>
         </div>
         <div class="product-card__guarantee-date d-flex flex-column me-4 text-start fw-bold">
-          <span class="text-muted small">{{ formatDateFull(product.guarantee?.start) }}</span>
-          <span class="text-muted small">{{ formatDateFull(product.guarantee?.end) }}</span>
+          <span class="text-muted small">{{ formatDateFull(product.guarantee?.start, locale) }}</span>
+          <span class="text-muted small">{{ formatDateFull(product.guarantee?.end, locale) }}</span>
         </div>
       </div>
 
@@ -111,7 +112,7 @@ defineProps<{
         class="product-card__unit position-relative d-flex flex-column align-items-center"
         >
         <span class="product-card__label position-absolute">{{ formatDateShort(product.orderDateShort) }}</span>
-        <span class="product-card__value">{{ formatDateFull(product.orderDateFull) }}</span>
+        <span class="product-card__value">{{ formatDateFull(product.orderDateFull, locale) }}</span>
       </div>
     </div>
     

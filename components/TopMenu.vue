@@ -3,7 +3,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { io, type Socket } from 'socket.io-client'
 import { formatDateHeader } from '@/utils/formatters';
 import { format } from 'date-fns';
-import { ru } from 'date-fns/locale';
+import { ru, enUS } from 'date-fns/locale';
 
 const now = ref(new Date());
 const activeSession = ref(0);
@@ -12,11 +12,12 @@ let socket: Socket | null = null;
 const { locale, setLocale } = useI18n()
 
 const currentDay = computed(() => {
-  const day = format(now.value, 'EEEE', { locale: ru });
+  const dateLocale = locale.value === 'ru' ? ru : enUS;
+  const day = format(now.value, 'EEEE', { locale: dateLocale });
   return day.charAt(0).toUpperCase() + day.slice(1);
 });
 
-const currentDate = computed(() => formatDateHeader(now.value.toISOString()));
+const currentDate = computed(() => formatDateHeader(now.value.toISOString(), locale.value));
 
 const currentTime = computed(() => format(now.value, 'HH:mm'));
 
@@ -78,7 +79,7 @@ onUnmounted(() => {
       </div>
 
       <button class="me-5 bg-white border rounded" @click="setLocale(locale === 'ru' ? 'en' : 'ru')">
-        {{ locale.toUpperCase() }}
+        {{ locale === 'ru' ? 'EN' : 'RU'}}
       </button>
 
       <div class="date-tami text-end">

@@ -14,6 +14,9 @@ const selectedOrderID = ref<number | null>(null);
 const isDeleteModalOpen = ref(false);
 const selectedItem = ref<OrderItem | null>(null);
 
+const { locale } = useI18n();
+const currentLang = computed(() => locale.value);
+
 onMounted(async () => {
   await store.fetchAllData();
 })
@@ -64,6 +67,7 @@ const handleDelete = async () => {
             :key="order.id"
             :order="{
               ...order,
+              dateFull: formatDateFull(order.dateFull, currentLang),
               productsCount: store.getProductsCount(order.id),
               priceUSD: store.getOrderTotal(order.id).usd.toFixed(2),
               priceUAH: store.getOrderTotal(order.id).uah.toFixed(2)

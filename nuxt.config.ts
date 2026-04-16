@@ -23,13 +23,18 @@ export default defineNuxtConfig({
   ],
 
   i18n: {
+    strategy: 'no_prefix',
     langDir: 'lang',
     defaultLocale: 'ru',
     locales: [
-      { code: 'en', iso: 'ru-RU', file: 'ru.ts' },
-      { code: 'ru', iso: 'en-US', file: 'en.ts' }
-    ],
-    // vueI18n: './i18n.config.ts'
-    
+      { code: 'ru', iso: 'ru-RU', file: 'ru.ts' },
+      { code: 'en', iso: 'en-US', file: 'en.ts' }
+    ],  
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected',
+      redirectOn: 'root',
+      alwaysRedirect: true
+    }
   }
 })

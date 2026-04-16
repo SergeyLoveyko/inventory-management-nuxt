@@ -1,3 +1,7 @@
+<script setup>
+const { locale } = useI18n()
+</script>
+
 <template>
   <div class="layout-wrapper px-0 shadow-lg min-vh-100 d-flex flex-column bg-white">
     <header class="header">
@@ -10,7 +14,11 @@
       </nav>
 
       <main class="content">
-        <slot />
+        <Transition name="page" mode="out-in">
+          <div :key="locale">
+            <slot />
+          </div>
+        </Transition>
       </main>
     </div>
   </div>

@@ -7,6 +7,13 @@ const store = useInventoryStore();
 const selectedType = ref(`${ $t('all') }`);
 const searchSpec = ref(`${ $t('all') }`);
 
+const { locale, t } = useI18n();
+
+watch(locale, () => {
+  selectedType.value = t('all');
+  searchSpec.value = t('all');
+});
+
 const productTypes = computed(() => {
   const types = store.products.map(p => p.type)
   return [`${ $t('all') }`, ...new Set(types)]
