@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import axios from 'axios'
+import { useNuxtApp } from '#app'
 
 interface Price {
   value: number;
@@ -64,6 +65,8 @@ export const useInventoryStore = defineStore('inventory', {
 
   actions: {
     async fetchAllData() {
+      const { $i18n } = useNuxtApp()
+      const t = $i18n.t
       this.isLoading = true
       try {
         const [ordersRes, productsRes] = await Promise.all([
@@ -73,7 +76,7 @@ export const useInventoryStore = defineStore('inventory', {
         this.orders = ordersRes.data
         this.products = productsRes.data
       } catch (error) {
-        console.error('Ошибка при загрузке данных:', error)
+        console.error(t('log_load_error'), error);
       } finally {
         setTimeout(() => {
           this.isLoading = false
@@ -82,6 +85,8 @@ export const useInventoryStore = defineStore('inventory', {
     },
 
     async removeOrder(id: number) {
+      const { $i18n } = useNuxtApp()
+      const t = $i18n.t
       try {
         const orderToDelete = this.orders.find(o => o.id === id);
 
@@ -99,16 +104,18 @@ export const useInventoryStore = defineStore('inventory', {
           this.products = this.products.filter(p => p.order !== id);
         }
       } catch (error) {
-        console.log('Не удалось удалить и заархивировать заказ', error);
-        alert('Ошибка при удалении');
+        console.log(t('failed_delete'), error);
+        alert(t('alert_delete_error'));
       }
     },
 
     async restoreAllOrder() {
+      const { $i18n } = useNuxtApp()
+      const t = $i18n.t
       this.isLoading = true;
       try {
         const { data: backupData } = await axios.get<OrderBackup[]>(`${this.apiUrl}/orders_backup`);
-        if (!backupData?.length) return alert('Нет данных');
+        if (!backupData?.length) return alert(t('no_data'));
 
         backupData.sort((a, b) => a.originalId - b.originalId);
 
@@ -125,11 +132,11 @@ export const useInventoryStore = defineStore('inventory', {
         }
 
         await this.fetchAllData();
-        alert('Приходы и связи продуктов успешно восстановлены!');
+        alert(t('alert_restore_success'));
         return true;
       } catch (error) {
-        console.log('Ошибка восстановления:', error);
-        alert('Не удалось восстановить данные');
+        console.log(t('recovery_error'), error);
+        alert(t('alert_restore_error'));
         return false;
       } finally {
         this.isLoading = false;

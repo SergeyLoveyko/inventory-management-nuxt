@@ -65,7 +65,7 @@ onUnmounted(() => {
       </div>
   
       <div class="d-flex align-items-center search-area px-4">
-        <input type="text" class="form-control" placeholder="Поиск">
+        <input type="text" class="form-control" :placeholder="$t('search')">
       </div>
     </div>
 

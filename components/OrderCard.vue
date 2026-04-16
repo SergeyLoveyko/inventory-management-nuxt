@@ -52,7 +52,7 @@ const emit = defineEmits<{
         </button>
         <div class="d-flex flex-column align-items-start">
           <span class="order-card__products-count d-block fw-bold h5 mb-0">{{ order.productsCount }}</span>
-          <span class="text-muted small">Продукта</span>
+          <span class="text-muted small">{{ $t('product_count') }}</span>
         </div>
       </div>
 

@@ -57,7 +57,7 @@ defineProps<{
 
     <div 
       class="product-card__status-text" 
-      :style="{ minWidth: isFullView ? '140px' : '200px' }"
+      :style="{ minWidth: isFullView ? '140px' : '240px' }"
       >
       <!-- :style="{ marginRight: isFullView ? '0px' : '140px' }" -->
       <!-- <span :class="`product-card__status-text--${product.status}`"> -->
@@ -65,15 +65,15 @@ defineProps<{
         :class="`product-card__status-text--${product.status}`"
         >
         <!-- :style="{ marginRight: isFullView ? '30px' : '140px' }" -->
-        {{ product.status === 'free' ? 'Свободен' : 'В ремонте' }}
+        {{ product.status === 'free' ? $t('status_free') : $t('status_repair') }}
       </span>
     </div>
 
     <div v-if="isFullView" class="d-flex align-items-center">
       <div class="product-card__guarantee d-flex">
         <div class="product-card__guarantee-text d-flex flex-column me-2 text-start">
-          <span class="text-muted small">с</span>
-          <span class="text-muted small">по</span>
+          <span class="text-muted small">{{ $t('date_from') }}</span>
+          <span class="text-muted small">{{ $t('date_to') }}</span>
         </div>
         <div class="product-card__guarantee-date d-flex flex-column me-4 text-start fw-bold">
           <span class="text-muted small">{{ formatDateFull(product.guarantee?.start, locale) }}</span>
@@ -82,7 +82,7 @@ defineProps<{
       </div>
 
       <div class="product-card__condition me-4 text-center">
-        {{ product.isNew ? 'Новый' : 'Б/У' }}
+        {{ product.isNew ? $t('new') : $t('used') }}
       </div>
 
       <div class="product-card_price position-relative d-flex flex-column m-4">
@@ -139,7 +139,7 @@ defineProps<{
   }
 
   .product-card_full {
-    min-width: 2500px;
+    min-width: 2530px;
     margin-bottom: 10px;
     border: 1px solid #dee2e6 !important;
     border-radius: 4px;
@@ -195,7 +195,7 @@ defineProps<{
 
   .product-card__guarantee {
     flex-shrink: 0;
-    width: 160px;
+    width: 190px;
   }
 
   .product-card__condition {
