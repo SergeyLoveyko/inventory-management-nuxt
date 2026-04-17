@@ -50,7 +50,7 @@ watch(() => props.show, (newVal) => {
           class="modal-card__close shadow-sm"
           @click="emit('close')"
         >
-          <i class="bi bi-x-lg"></i>
+          <i class="bi bi-x-lg"/>
         </button>
 
         <div class="p-0">
@@ -63,13 +63,12 @@ watch(() => props.show, (newVal) => {
             class="d-flex align-items-center py-3"
             :class="{ 'justify-content-between': type === 'order' }"
             >
-              <div v-if="type !== 'order'" class="status-dot status-dot--free me-3"></div>
+              <div v-if="type !== 'order'" class="status-dot status-dot--free me-3"/>
               <div v-if="type !== 'order'" class="me-3" >
                 <i 
                   class="bi fs-4 text-secondary"
                   :class="type ==='order' ? 'bi-active' : 'bi-display'"
-                  >
-                </i>
+                  />
               </div>
 
               <div class="modal-card__detail-title d-flex flex-column text-start me-5">
@@ -100,7 +99,7 @@ watch(() => props.show, (newVal) => {
             </button>
 
             <button class="modal-card__confirm-btn shadow text-uppercase" @click="emit('confirm')">
-              <i class="bi bi-trash me-2"></i>
+              <i class="bi bi-trash me-2"/>
                 {{ $t('delete_btn') }}
             </button>
           </div>

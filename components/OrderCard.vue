@@ -48,7 +48,7 @@ const emit = defineEmits<{
           class="order-card__icon-btn btn btn-light rounded-circle me-3 border shadow-sm bg-white"
           @click.stop="emit('open-details')"
         >
-          <i class="bi bi-list-ul text-secondary"></i>
+          <i class="bi bi-list-ul text-secondary"/>
         </button>
         <div class="d-flex flex-column align-items-start">
           <span class="order-card__products-count d-block fw-bold h5 mb-0">{{ order.productsCount }}</span>
@@ -80,13 +80,13 @@ const emit = defineEmits<{
           class="btn text-secondary hover-danger p-0"
           @click.stop="$emit('delete-request', order)"
         >
-          <i class="bi bi-trash"></i>
+          <i class="bi bi-trash"/>
         </button>
       </div>
     </div>
     
     <div v-if="isSelected" class="order-card__arrow">
-      <i class="bi bi-chevron-right text-white"></i>
+      <i class="bi bi-chevron-right text-white"/>
     </div>
   </article>
 </template>

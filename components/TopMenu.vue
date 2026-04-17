@@ -72,7 +72,7 @@ onUnmounted(() => {
 
     <div class="d-flex align-items-center">
       <div class="session-block d-flex align-items-center me-5 text-secondary">
-        <i class="bi bi-people-fill text-success me-2 fs-5"></i>
+        <i class="bi bi-people-fill text-success me-2 fs-5"/>
         <div class="d-flex flex-column align-items-start lh-1">
           <span class="fw-bold">{{ activeSession }}</span>
           <small class="text-muted" style="font-size: 0.65rem;">{{ $t('sessions') }}</small>
@@ -87,7 +87,7 @@ onUnmounted(() => {
         <div class="day-of-week text-start lh-1">{{ currentDay }}</div>
         <div class="d-flex align-items-center">
           <span class="me-4">{{ currentDate }}</span>
-          <i class="bi bi-clock text-success me-2"></i>
+          <i class="bi bi-clock text-success me-2"/>
           <span>{{ currentTime }}</span>
         </div>
       </div>

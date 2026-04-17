@@ -39,11 +39,10 @@ defineProps<{
     <div 
       class="product-card__status-dot ms-2 me-4"
       :class="`product-card__status-dot--${product.status}`"
-    >
-    </div>
+    />
 
     <div class="product-card__icon me-4">
-      <i class="bi bi-display fs-4 text-secondary"></i>
+      <i class="bi bi-display fs-4 text-secondary"/>
     </div>
 
     <div 
@@ -118,7 +117,7 @@ defineProps<{
     
     <div class="product-card__actions">
       <button class="btn btn-link text-secondary p-0 border-0">
-        <i class="bi bi-trash"></i>
+        <i class="bi bi-trash"/>
       </button>
     </div>
   </div>

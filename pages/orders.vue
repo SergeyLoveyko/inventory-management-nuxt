@@ -49,13 +49,13 @@ const handleDelete = async () => {
   <div class="orders container-fluid position-relative min-vh-100 overflow-hidden">
     <header class="d-flex orders__header align-items-center">
       <button class="btn btn-add-order btn-success rounded-circle me-3 shadow-sm d-flex align-items-center justify-content-center">
-        <i class="bi bi-plus-lg"></i>
+        <i class="bi bi-plus-lg"/>
       </button>
       <h2 class="fw-bold mb-0">{{ $t('orders') }} / {{ store.orders.length }}</h2>
     </header>
 
     <div v-if="store.isLoading" class="d-flex justify-content-center align-items-center p-5 mt-5">
-      <div class="spinner-border text-success" role="status"></div>
+      <div class="spinner-border text-success" role="status"/>
       <span class="ms-3 fw-bold">Загрузка данных...</span>
     </div>
 
@@ -87,13 +87,13 @@ const handleDelete = async () => {
               class="order-details__close-btn shadow-sm"
               @click="selectedOrderID = null"
             >
-              <i class="bi bi-x-lg text-secondary"></i>
+              <i class="bi bi-x-lg text-secondary"/>
             </button>
 
             <div class="order-details__top">
               <h4 class="fw-bold mb-3">{{ currentOrder?.title }}</h4>
               <button class="order-details__add-btn">
-                <i class="bi bi-plus-circle-fill me-2 fs-5"></i>
+                <i class="bi bi-plus-circle-fill me-2 fs-5"/>
                 <span class="fx-bold">{{ $t('add_product') }}</span>
               </button>
             </div>
@@ -116,7 +116,7 @@ const handleDelete = async () => {
 
     <div v-else class="empty-state d-flex flex-column alingn-items-center justify-content-center text-center">
       <div class="empty-state__icon mb-4">
-        <i class="bi bibox-seam display-1 text-muted"></i>
+        <i class="bi bibox-seam display-1 text-muted"/>
       </div>
       <h3 class="fw-bold mb-3">{{ $t('no_orders_title') }}</h3>
       <p class="text-muted mb-4">

@@ -47,7 +47,7 @@ const handleRestore = async () => {
             :disabled="isRestoring || store.isLoading"
             @click="handleRestore"
           >
-            <span v-if="isRestoring" class="sprinner-border spinner-border-sm me-2"></span>
+            <span v-if="isRestoring" class="sprinner-border spinner-border-sm me-2"/>
             {{  isRestoring ? $t('restoring') : $t('restore_btn') }}
           </button>
         </div>
@@ -57,17 +57,17 @@ const handleRestore = async () => {
         <div class="card shadow-sm p-4">
           <h5 class="fw-bold">{{ $t('modal_style_title') }}</h5>
           <div class="form-check mb-2">
-            <input v-model="modalPos" class="form-check-input" type="radio" value="fullscreen" id="pos1">
+            <input id="pos1" v-model="modalPos" class="form-check-input" type="radio" value="fullscreen">
             <label class="form-check-label" for="pos1">{{ $t('pos_fullscreen') }}</label>
           </div>
           
           <div class="form-check mb-2">
-            <input v-model="modalPos" class="form-check-input" type="radio" value="absolute" id="pos2">
+            <input id="pos2" v-model="modalPos" class="form-check-input" type="radio" value="absolute">
             <label class="form-check-label" for="pos2">{{ $t('pos_absolute') }}</label>
           </div>
           
           <div class="form-check">
-            <input v-model="modalPos" class="form-check-input" type="radio" value="clipped" id="pos3">
+            <input id="pos3" v-model="modalPos" class="form-check-input" type="radio" value="clipped">
             <label class="form-check-label" for="pos3">{{ $t('pos_clipped') }}</label>
           </div>
         </div>
