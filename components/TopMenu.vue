@@ -28,24 +28,25 @@ onMounted(() => {
     now.value = new Date();
   }, 1000);
 
-  const socketUrl = 'https://your-socket-server-url.com';
+  const startFakeSockets = () => {
+    activeSession.value = Math.floor(Math.random() * 10) + 5;
 
+    const sessionTimer = setInterval(() => {
+      const change = Math.random() > 0.5 ? 1 : -1;
+      activeSession.value = Math.max(1, activeSession.value + change);
+    }, 5000);
+
+    onUnmounted(() => clearInterval(sessionTimer));
+  }
+
+  startFakeSockets();
+
+  const socketUrl = 'https://your-socket-server-url.com';
   if (socketUrl !== 'https://your-socket-server-url.com') {
     socket = io(socketUrl);
-
     socket.on('sessionUpdate', (count: number) => {
       activeSession.value = count;
     });
-  }
-
-  if (import.meta.dev) {
-    activeSession.value = Math.floor(Math.random() * 10) + 1;
-
-    const sessionTimer = setInterval(() => {
-      activeSession.value = Math.max(1, activeSession.value + (Math.random() > 0.5 ? 1 : -1));
-    }, 30000)
-
-    onUnmounted(() => clearInterval(sessionTimer));
   }
 });
 
